@@ -1,0 +1,29 @@
+{
+  "name": "learn-mcp-step-04",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply AUTH_DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply AUTH_DB --remote"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "latest",
+    "@better-auth/mcp": "latest",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.0",
+    "better-auth": "latest",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "latest",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.0",
+    "vitest": "latest",
+    "wrangler": "latest"
+  }
+}
