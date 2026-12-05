@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+# Generate a 32+ byte secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://localhost:8787
+# Owner connection string (used ONLY by local migration/seed scripts, never by the Worker):
+DATABASE_URL=postgresql://neondb_owner:password@ep-example.region.aws.neon.tech/neondb?sslmode=require
+# Local Hyperdrive override for `npm run dev` (connector role, no BYPASSRLS):
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB=postgresql://stockroom_connector:password@ep-example.region.aws.neon.tech/neondb?sslmode=require

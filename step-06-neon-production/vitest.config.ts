@@ -1,0 +1,61 @@
+import fs from "node:fs";
+import path from "node:path";
+import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig(async () => {
+  process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB ??=
+    "postgresql://postgres:postgres@127.0.0.1:5432/postgres";
+
+  const migrationsPath = path.join(import.meta.dirname, "migrations");
+  const migrations = await readD1Migrations(migrationsPath);
+
+  const rlsSql = fs.readFileSync(
+    path.join(
+      import.meta.dirname,
+      "db",
+      "migrations",
+      "005_rls_and_connector_role.sql"
+    ),
+    "utf8"
+  );
+  const orderQueriesSource = fs.readFileSync(
+    path.join(import.meta.dirname, "src", "order-queries.ts"),
+    "utf8"
+  );
+  const salesQueriesSource = fs.readFileSync(
+    path.join(import.meta.dirname, "src", "sales-queries.ts"),
+    "utf8"
+  );
+  const dbSource = fs.readFileSync(
+    path.join(import.meta.dirname, "src", "db.ts"),
+    "utf8"
+  );
+
+  return {
+    test: {
+      testTimeout: 15000,
+    },
+    plugins: [
+      cloudflareTest({
+        wrangler: { configPath: "./wrangler.jsonc" },
+        miniflare: {
+          hyperdrives: {
+            DB:
+              process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB ??
+              "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+          },
+          bindings: {
+            BETTER_AUTH_SECRET: "test-secret-0123456789abcdef0123456789abcdef",
+            BETTER_AUTH_URL: "http://localhost:8787",
+            TEST_MIGRATIONS: migrations,
+            TEST_RLS_SQL: rlsSql,
+            TEST_ORDER_QUERIES_SRC: orderQueriesSource,
+            TEST_SALES_QUERIES_SRC: salesQueriesSource,
+            TEST_DB_SRC: dbSource,
+          },
+        },
+      }),
+    ],
+  };
+});
