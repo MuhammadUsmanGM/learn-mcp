@@ -1,0 +1,1 @@
+# Step 03 uses its own Cloudflare Workers KV binding (NOTES) in wrangler.jsonc and needs no secrets.
