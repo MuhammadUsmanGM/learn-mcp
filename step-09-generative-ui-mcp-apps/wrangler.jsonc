@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-09",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-05",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-09.muhammadusmangm.workers.dev"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_CACHE",
+      "id": "18dd76458d1d4e018c26d5b880363de3"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-09-auth",
+      "database_id": "9a4ab50f-782e-4c7c-8794-6f5e613f3217",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "DB",
+      "id": "ba620a8601d84675ae2e81fedbbbbfb4"
+    },
+    {
+      "binding": "DB_DEDICATED",
+      "id": "8d4a6b39947a4de58bc38a4520cef017"
+    }
+  ]
+}
