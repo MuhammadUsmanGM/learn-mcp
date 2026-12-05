@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://localhost:8787
+# Owner URLs used ONLY by local migration scripts (never by the Worker):
+DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+DEDICATED_DATABASE_URL=postgresql://neondb_owner:password@ep-dedicated.region.aws.neon.tech/neondb?sslmode=require
+# Local Hyperdrive overrides for `npm run dev` (connector role, no BYPASSRLS):
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB=postgresql://stockroom_connector:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB_DEDICATED=postgresql://stockroom_connector:password@ep-dedicated.region.aws.neon.tech/neondb?sslmode=require
