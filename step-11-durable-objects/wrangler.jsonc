@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-11",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-11.q19071251.workers.dev"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_CACHE",
+      "id": "dca93266bd264b2f95067ee06df5e84a"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-11-auth",
+      "database_id": "119ff606-8a30-41f5-a11a-7dbfb9761fb2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "DB",
+      "id": "88be9c49268048c58cd53f4148d67916"
+    },
+    {
+      "binding": "DB_DEDICATED",
+      "id": "e8697eb27acc4da096f9a639218d9682"
+    }
+  ]
+}
