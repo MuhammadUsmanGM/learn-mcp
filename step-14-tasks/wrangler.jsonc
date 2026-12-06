@@ -1,0 +1,79 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-14",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-14.q19071251.workers.dev"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "learn-mcp-step-14-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "SalesReportWorkflow"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "queue": "learn-mcp-step-14-order-imports",
+        "binding": "ORDER_IMPORTS_QUEUE"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-14-order-imports",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-14-order-imports-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-14-order-imports-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5
+      }
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_CACHE",
+      "id": "d1fb1dc0ca8b4c53898b1d39e3618c9a"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-14-auth",
+      "database_id": "8ceceaf2-0ce1-412d-9555-bbd897303caf",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "DB",
+      "id": "6589fe4a0db54f7bbc783d687b30289a"
+    },
+    {
+      "binding": "DB_DEDICATED",
+      "id": "457faa3259e44db78c612ce659b07b7d"
+    }
+  ]
+}
