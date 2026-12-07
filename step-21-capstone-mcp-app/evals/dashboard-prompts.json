@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dash-01",
+    "prompt": "How did we do last quarter? Give me the headline KPIs.",
+    "expectedTool": "get_sales_kpis",
+    "expectedWidget": "ui://stockroom/kpi-card.html"
+  },
+  {
+    "id": "dash-02",
+    "prompt": "Show me last quarter's sales forecast and fulfillment rate.",
+    "expectedTool": "get_sales_kpis",
+    "expectedWidget": "ui://stockroom/kpi-card.html"
+  },
+  {
+    "id": "dash-03",
+    "prompt": "What are our pending imports and my current draft order?",
+    "expectedTool": "get_sales_kpis",
+    "expectedWidget": "ui://stockroom/kpi-card.html"
+  },
+  {
+    "id": "dash-04",
+    "prompt": "Give me an executive snapshot of average order value and top customer.",
+    "expectedTool": "get_sales_kpis",
+    "expectedWidget": "ui://stockroom/kpi-card.html"
+  },
+  {
+    "id": "dash-05",
+    "prompt": "Show our monthly revenue chart for 2026.",
+    "expectedTool": "get_sales_summary",
+    "expectedWidget": "ui://stockroom/sales-chart.html"
+  },
+  {
+    "id": "dash-06",
+    "prompt": "Compare sales revenue by product.",
+    "expectedTool": "get_sales_summary",
+    "expectedWidget": "ui://stockroom/sales-chart.html"
+  },
+  {
+    "id": "dash-07",
+    "prompt": "Which customers drove the most revenue last month?",
+    "expectedTool": "get_sales_summary",
+    "expectedWidget": "ui://stockroom/sales-chart.html"
+  },
+  {
+    "id": "dash-08",
+    "prompt": "Plot revenue by month for the last 90 days.",
+    "expectedTool": "get_sales_summary",
+    "expectedWidget": "ui://stockroom/sales-chart.html"
+  },
+  {
+    "id": "dash-09",
+    "prompt": "List our 10 most recent orders.",
+    "expectedTool": "list_orders",
+    "expectedWidget": "ui://stockroom/orders-table.html"
+  },
+  {
+    "id": "dash-10",
+    "prompt": "Show me all pending orders that haven't been delivered yet.",
+    "expectedTool": "list_orders",
+    "expectedWidget": "ui://stockroom/orders-table.html"
+  },
+  {
+    "id": "dash-11",
+    "prompt": "Filter orders for Lahore Pharma.",
+    "expectedTool": "list_orders",
+    "expectedWidget": "ui://stockroom/orders-table.html"
+  },
+  {
+    "id": "dash-12",
+    "prompt": "Show cancelled orders from last month.",
+    "expectedTool": "list_orders",
+    "expectedWidget": "ui://stockroom/orders-table.html"
+  },
+  {
+    "id": "dash-13",
+    "prompt": "Open the order form so I can place a new order.",
+    "expectedTool": "open_order_form",
+    "expectedWidget": "ui://stockroom/order-form.html"
+  },
+  {
+    "id": "dash-14",
+    "prompt": "Let me pick a customer and products in a form to create an order.",
+    "expectedTool": "open_order_form",
+    "expectedWidget": "ui://stockroom/order-form.html"
+  },
+  {
+    "id": "dash-15",
+    "prompt": "Generate a monthly sales report in the background.",
+    "expectedTool": "start_sales_report",
+    "expectedWidget": "ui://stockroom/task-status.html"
+  },
+  {
+    "id": "dash-16",
+    "prompt": "Check the progress of my running sales report.",
+    "expectedTool": "get_report_status",
+    "expectedWidget": "ui://stockroom/task-status.html"
+  },
+  {
+    "id": "dash-17",
+    "prompt": "What do we carry for keeping vaccines cold during transport?",
+    "expectedTool": "find_products",
+    "expectedWidget": null
+  },
+  {
+    "id": "dash-18",
+    "prompt": "What is our policy on bulk discounts and credit terms?",
+    "expectedTool": "search_sales_policy",
+    "expectedWidget": null
+  },
+  {
+    "id": "dash-19",
+    "prompt": "Add 3 units of SKU-COLD-50 to my draft order.",
+    "expectedTool": "add_to_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "dash-20",
+    "prompt": "Who used destructive tools in the last 24 hours?",
+    "expectedTool": "list_audit_logs",
+    "expectedWidget": null
+  }
+]
