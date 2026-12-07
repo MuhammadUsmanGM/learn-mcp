@@ -1,0 +1,106 @@
+{
+  "description": "Fixed retrieval question set for Step 08: 12 policy questions (6 per company: 5 answerable + 1 off-topic abstain) plus 3 product-code checks comparing semantic-only vs hybrid search.",
+  "policyQuestions": [
+    {
+      "id": "a-1",
+      "company": "company_a",
+      "question": "How much discount can a sales rep give on a regular wholesale order without asking a manager?",
+      "expected": { "documentId": "discounts.md", "line": 2 }
+    },
+    {
+      "id": "a-2",
+      "company": "company_a",
+      "question": "Can I give a 12% markdown to a buyer, or do I need sign-off first?",
+      "expected": { "documentId": "discounts.md", "line": 3 }
+    },
+    {
+      "id": "a-3",
+      "company": "company_a",
+      "question": "What is our returns rule for opened food packages?",
+      "expected": { "documentId": "returns.md", "line": 3 }
+    },
+    {
+      "id": "a-4",
+      "company": "company_a",
+      "question": "When does a customer need to attach a signed PO for a large credit order?",
+      "expected": { "documentId": "credit-terms.md", "line": 4 }
+    },
+    {
+      "id": "a-5",
+      "company": "company_a",
+      "question": "What happens when an invoice stays unpaid and overdue for more than two weeks?",
+      "expected": { "documentId": "credit-terms.md", "line": 5 }
+    },
+    {
+      "id": "a-6",
+      "company": "company_a",
+      "question": "What is our company policy on parental leave and annual vacation days?",
+      "expected": "abstain"
+    },
+    {
+      "id": "b-1",
+      "company": "company_b",
+      "question": "What is the maximum discount an account executive can approve without a manager?",
+      "expected": { "documentId": "discounts.md", "line": 2 }
+    },
+    {
+      "id": "b-2",
+      "company": "company_b",
+      "question": "What onboarding rebate does a brand-new enterprise client receive on their first order?",
+      "expected": { "documentId": "discounts.md", "line": 4 }
+    },
+    {
+      "id": "b-3",
+      "company": "company_b",
+      "question": "How many days does a customer have to return unopened cartons for a full invoice credit?",
+      "expected": { "documentId": "returns.md", "line": 2 }
+    },
+    {
+      "id": "b-4",
+      "company": "company_b",
+      "question": "What are our standard Net payment terms for approved enterprise retailers?",
+      "expected": { "documentId": "credit-terms.md", "line": 2 }
+    },
+    {
+      "id": "b-5",
+      "company": "company_b",
+      "question": "Is there a monthly late fee on past-due enterprise accounts?",
+      "expected": { "documentId": "credit-terms.md", "line": 5 }
+    },
+    {
+      "id": "b-6",
+      "company": "company_b",
+      "question": "How do I reset my laptop VPN password and connect to office Wi-Fi?",
+      "expected": "abstain"
+    }
+  ],
+  "productCodeQuestions": [
+    {
+      "id": "p-1",
+      "query": "SKU-RICE-25",
+      "expectedSku": "SKU-RICE-25"
+    },
+    {
+      "id": "p-2",
+      "query": "SKU-COLD-50",
+      "expectedSku": "SKU-COLD-50"
+    },
+    {
+      "id": "p-3",
+      "query": "SKU-SPICE-01",
+      "expectedSku": "SKU-SPICE-01"
+    }
+  ],
+  "productMeaningQuestions": [
+    {
+      "id": "pm-1",
+      "query": "something for keeping vaccines cold during transport",
+      "expectedSku": "SKU-COLD-50"
+    },
+    {
+      "id": "pm-2",
+      "query": "bulk wheat flour for bakeries",
+      "expectedSku": "SKU-FLOUR-20"
+    }
+  ]
+}
