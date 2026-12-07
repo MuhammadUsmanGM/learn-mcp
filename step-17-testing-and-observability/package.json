@@ -1,0 +1,48 @@
+{
+  "name": "learn-mcp-step-17",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:widgets && wrangler dev",
+    "deploy": "npm run build:widgets && wrangler deploy",
+    "build:widgets": "tsx scripts/build-widgets.ts",
+    "typecheck": "npm run build:widgets && wrangler types && tsc",
+    "test": "npm run build:widgets && vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply AUTH_DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply AUTH_DB --remote",
+    "pg:migrate": "tsx scripts/migrate.ts",
+    "pg:migrate:all": "tsx scripts/migrate-all.ts",
+    "pg:seed-org": "tsx scripts/seed-org.ts",
+    "embed": "tsx scripts/embed.ts",
+    "eval:retrieval": "tsx scripts/eval-retrieval.ts --mode deterministic",
+    "eval:retrieval:live": "tsx scripts/eval-retrieval.ts --mode bge-m3",
+    "evals": "tsx scripts/evals.ts",
+    "check:arch": "bash scripts/check-architecture.sh"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.0",
+    "better-auth": "1.7.29",
+    "pg": "^8.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "latest",
+    "@neondatabase/serverless": "latest",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.20.0",
+    "typescript": "^7.0.0",
+    "vitest": "latest",
+    "wrangler": "latest"
+  }
+}
