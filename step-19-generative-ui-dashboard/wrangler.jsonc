@@ -1,0 +1,99 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-19",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-07",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-19.q19071251.workers.dev"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "learn-mcp-step-19-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "SalesReportWorkflow"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "queue": "learn-mcp-step-19-order-imports",
+        "binding": "ORDER_IMPORTS_QUEUE"
+      },
+      {
+        "queue": "learn-mcp-step-19-events",
+        "binding": "EVENTS_QUEUE"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-19-order-imports",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-19-order-imports-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-19-order-imports-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5
+      },
+      {
+        "queue": "learn-mcp-step-19-events",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-19-events-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-19-events-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5
+      }
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_CACHE",
+      "id": "6432bc9653274f8f9821e25d8c54700c"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-19-auth",
+      "database_id": "4423264a-146e-48dc-80b5-faf546867710",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "DB",
+      "id": "df62d9d12d8246bf87dadd916717ec15"
+    },
+    {
+      "binding": "DB_DEDICATED",
+      "id": "cdc88b7f4b8d4a25ae321022a2ce5fed"
+    }
+  ]
+}
