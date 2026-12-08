@@ -89,7 +89,9 @@ describe("Step 20 — Billing Security, Idempotency & Quota Concurrency", () => 
         },
       },
     });
-    const secret = env.STRIPE_WEBHOOK_SECRET || "whsec_test_placeholder_for_local_dev";
+    const secret =
+      (env as unknown as Record<string, string | undefined>).STRIPE_WEBHOOK_SECRET ||
+      "whsec_test_placeholder_for_local_dev";
     const sig = await signStripePayloadForTest(payload, secret);
 
     const res = await handleStripeWebhook(env, payload, sig);
@@ -114,7 +116,9 @@ describe("Step 20 — Billing Security, Idempotency & Quota Concurrency", () => 
     expect(session.ok).toBe(true);
     if (!session.ok) return;
 
-    const secret = env.STRIPE_WEBHOOK_SECRET || "whsec_test_placeholder_for_local_dev";
+    const secret =
+      (env as unknown as Record<string, string | undefined>).STRIPE_WEBHOOK_SECRET ||
+      "whsec_test_placeholder_for_local_dev";
     const eventId = `evt_dup_${crypto.randomUUID()}`;
     const newerPayload = JSON.stringify({
       id: eventId,
